@@ -1,6 +1,6 @@
 # 【Skill 创作】我做了个"零代码生成纪念网站"的 Skill
 
-> GitHub 仓库：https://github.com/bamhill/YooYoo20
+> GitHub 仓库：https://github.com/bamhill/20260620_ME_YooYoo20
 > 案例一：悠悠二十载 · 个人成长纪念 | 案例二：信管30年 · 专业周年纪念
 
 ---
@@ -135,5 +135,5 @@
 
 ---
 
-**仓库地址：** https://github.com/bamhill/YooYoo20
+**仓库地址：** https://github.com/bamhill/20260620_ME_YooYoo20
 **Skill 路径：** `.claude/skills/timeline-narrative/`
