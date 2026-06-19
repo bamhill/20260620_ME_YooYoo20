@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill 创作分享 — 时间线叙事网站生成器</title>
+<style>
+:root {
+  --ink: #15130f; --paper: #e9e2d6; --red: #d7382f;
+  --muted: #5c554c; --rule: #c4bbb0;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body {
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.26), transparent 28%),
+              linear-gradient(135deg, rgba(21,19,15,0.035) 0 1px, transparent 1px 8px), var(--paper);
+  color: var(--ink); font-family: var(--font-serif); line-height: 1.85;
+  max-width: 760px; margin: 0 auto; padding: 48px 40px 100px;
+}
+.cover { padding: 48px 0 28px; border-bottom: 3px double var(--ink); position: relative; margin-bottom: 36px; text-align: center; }
+.cover::after { content: "◆"; display: block; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); background: var(--paper); padding: 0 12px; font-size: 8px; color: var(--ink); }
+.cover .kicker { display: inline-block; background: var(--red); color: #fff; font-family: var(--font-sans); font-size: 10px; letter-spacing: 5px; padding: 4px 18px; margin-bottom: 20px; }
+.cover h1 { font-size: 32px; font-weight: 700; letter-spacing: 2px; line-height: 1.25; margin-bottom: 12px; }
+.cover .sub { font-family: var(--font-sans); font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+.cover .links { margin-top: 14px; font-family: var(--font-sans); font-size: 12px; color: var(--muted); }
+.cover .links a { color: var(--red); text-decoration: none; border-bottom: 1px dotted var(--red); }
+
+h2 { font-size: 20px; margin: 40px 0 16px; letter-spacing: 1px; border-left: 4px solid var(--red); padding-left: 12px; }
+h3 { font-size: 16px; margin: 24px 0 10px; color: var(--ink); }
+p { margin-bottom: 14px; font-size: 15px; }
+img { max-width: 100%; margin: 16px 0; border: 1px solid var(--rule); border-radius: 2px; }
+figcaption { text-align: center; font-family: var(--font-sans); font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+
+table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+th, td { border: 1px solid var(--rule); padding: 8px 12px; text-align: left; }
+th { background: rgba(21,19,15,0.04); font-family: var(--font-sans); font-size: 12px; letter-spacing: 1px; }
+
+pre { background: rgba(21,19,15,0.03); border: 1px solid var(--rule); padding: 14px 20px; margin: 12px 0 20px; font-size: 13px; overflow-x: auto; border-radius: 2px; }
+code { font-family: "SF Mono", "Consolas", monospace; }
+
+.hero-shot { margin: 32px 0; text-align: center; }
+.hero-shot img { box-shadow: 0 4px 24px rgba(21,19,15,0.12); border: none; }
+
+.footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--rule); text-align: center; font-family: var(--font-sans); font-size: 12px; color: var(--muted); }
+.footer a { color: var(--red); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">SKILL 创作分享</div>
+  <h1>我做了一个"零代码生成纪念网站"的 Skill</h1>
+  <div class="sub">JSON 数据驱动 · 单文件部署 · 双击即开</div>
+  <div class="links">
+    GitHub：<a href="https://github.com/bamhill/YooYoo20">bamhill/YooYoo20</a>
+    &nbsp;·&nbsp;
+    案例：悠悠二十载 &amp; 信管30年
+  </div>
+</div>
+
+<h2>1、Skill 简介</h2>
+
+<p><strong>timeline-narrative</strong> 是一个 JSON 数据驱动的时间线叙事网站生成器。只需填 JSON、放照片、一条命令，就能得到一个双击即开的纪念网站——左侧阶段导航、事件时间轴、CSS 瀑布流照片墙、创作作品展示，全都有。</p>
+
+<p><strong>适合谁用</strong>：想给孩子/父母/机构做纪念网站的人。不需要写前端代码，只需准备照片和文字。</p>
+
+<div class="hero-shot">
+  <img src="../00_origin/yy20_0.jpg" alt="悠悠二十载-封面">
+  <img src="../00_origin/yy20_1.jpg" alt="悠悠二十载-照片墙" style="margin-top:12px">
+  <figcaption>▲ 悠悠二十载——大字封面+宣纸纹理+印章+事件轴+瀑布流照片墙</figcaption>
+</div>
+
+<div class="hero-shot">
+  <img src="../00_origin/info30_0.png" alt="信管30年-封面">
+  <img src="../00_origin/info30_1.png" alt="信管30年-时间线" style="margin-top:12px">
+  <img src="../00_origin/info30_2.png" alt="信管30年-详情" style="margin-top:12px">
+  <figcaption>▲ 信管30年——深色科技风，信达江海，三阶段时间线+专题展示</figcaption>
+</div>
+
+<h2>2、为什么想做它？</h2>
+
+<p>我儿子悠悠 20 岁生日快到了。想送他一个特别的礼物——不是相册、不是视频，而是一个可以随时打开的网页，翻完他从小到大的每一张照片。</p>
+
+<p>但市面上没有现成的工具能干这事。付费相册 App 照片顺序乱，模板网站改不动，从头写代码又太费劲。</p>
+
+<p><strong>做了两个项目后发现</strong>：悠悠二十载和信管30年，共享 90% 的代码结构。提取出来做成 Skill，别人也能用。</p>
+
+<h3>之前 vs 现在</h3>
+
+<table>
+  <tr><th>之前</th><th>现在</th></tr>
+  <tr><td>手动排版 1500+ 照片 → 不可能</td><td>照片按文件夹放好，一条命令生成</td></tr>
+  <tr><td>每个项目从头写 HTML/CSS/JS</td><td>从模板复制，改 JSON 数据即可</td></tr>
+  <tr><td>部署要服务器</td><td>单文件 HTML，双击即开</td></tr>
+  <tr><td>改配色/改阶段数要动代码</td><td>改 JSON + CSS 变量，不用碰 JS</td></tr>
+</table>
+
+<h2>3、创作过程</h2>
+
+<h3>Step 1：提取共同范式</h3>
+
+<p>对比两个项目，发现它们共享完全相同的骨架：</p>
+
+<table>
+  <tr><th>层次</th><th>悠悠二十载</th><th>信管30年</th></tr>
+  <tr><td>导航</td><td>左侧5阶段侧边栏</td><td>左侧3阶段侧边栏</td></tr>
+  <tr><td>封面</td><td>大字 + 印章 + 水印</td><td>大字 + 粒子背景</td></tr>
+  <tr><td>时间轴</td><td colspan="2">事件轴（年份圆点 + hover 卡片）</td></tr>
+  <tr><td>照片墙</td><td colspan="2">CSS column-count 原生瀑布流</td></tr>
+  <tr><td>作品区</td><td>涂鸦/书法</td><td>专题相册/毕业照</td></tr>
+  <tr><td>部署</td><td colspan="2">file:// 单文件，双击即开</td></tr>
+</table>
+
+<h3>Step 2：数据驱动设计</h3>
+
+<p>所有内容（标题、阶段、事件、颜色）都在 JSON 里，JS 代码完全通用。照片按 <code>YYYYMM 类别 事件名/</code> 的文件夹结构存放，Python 脚本扫描并生成按阶段和年份切片的 JSON 索引。</p>
+
+<p>关键决策：<strong>源头去重</strong>。initial JSON（前 100 张）和 year JSON 不重叠——在数据生成阶段就避免重复，运行时不需要处理。</p>
+
+<h3>Step 3：file:// 兼容（最坑的一步）</h3>
+
+<p>Chrome 在 <code>file://</code> 协议下有两重限制：</p>
+
+<table>
+  <tr><th>限制</th><th>解决方案</th></tr>
+  <tr><td>禁止 ES modules</td><td><code>deploy.js</code> 移除 <code>type="module"</code></td></tr>
+  <tr><td>禁止 fetch() 跨域</td><td>JSON 数据内联到 HTML 的 <code>&lt;script&gt;</code> 标签中</td></tr>
+  <tr><td>脚本在 &lt;head&gt; 中 DOM 未就绪</td><td>移到 <code>&lt;/body&gt;</code> 前执行</td></tr>
+</table>
+
+<h3>Step 4：照片墙性能</h3>
+
+<p>默认显示 30 张 + "+N 张" 按钮，年份按需加载。<code>&lt;img loading="lazy"&gt;</code> 保证屏幕外不加载。年份视图和默认视图独立计数，切换不互扰。</p>
+
+<h2>4、技术架构</h2>
+
+<pre><code>{project}/
+├── data/
+│   ├── site.json           ← 只需改这个（标题/阶段/寄语）
+│   ├── events.json         ← 只需改这个（里程碑事件）
+│   └── photos/             ← Python 脚本自动生成
+├── public/photos/          ← 原始照片（YYYYMM 类别 事件名/）
+├── src/                    ← 通用 JS/CSS（不需要改）
+├── scripts/
+│   ├── rebuild-data.py     ← 照片索引生成
+│   └── deploy.js           ← 内联数据 + file:// 兼容
+└── dist/index.html         ← 产出：单文件，双击即开</code></pre>
+
+<h2>5、和已有 Skill 的区别</h2>
+
+<table>
+  <tr><th></th><th>timeline-narrative</th><th>digitization-narrative</th></tr>
+  <tr><td>场景</td><td>人物成长 / 周年纪念</td><td>企业数字化历程</td></tr>
+  <tr><td>照片墙</td><td>✓ CSS 瀑布流</td><td>—</td></tr>
+  <tr><td>主题</td><td>宣纸暖色</td><td>深色科技风</td></tr>
+  <tr><td>学术编码</td><td>—</td><td>✓ 扎根理论</td></tr>
+  <tr><td>部署</td><td>单文件 file://</td><td>Next.js static export</td></tr>
+</table>
+
+<div class="footer">
+  <p>仓库：<a href="https://github.com/bamhill/YooYoo20">github.com/bamhill/YooYoo20</a></p>
+  <p>Skill：<code>.claude/skills/timeline-narrative/</code></p>
+  <p style="margin-top:12px">悠悠二十年，从皱巴巴到笃悠悠。永远爱你。</p>
+</div>
+
+</body>
+</html>

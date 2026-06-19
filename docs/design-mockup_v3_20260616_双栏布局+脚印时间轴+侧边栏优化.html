@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>悠悠二十载 · 视觉样张 v3</title>
+<style>
+/* ============================================================
+   YooYoo 20 — Design Mockup v3
+   改动: 双栏布局(时间轴左+照片右) / 脚印时间轴 / 侧边栏优化
+   技能: minimalist-ui + high-end-visual-design + frontend-design
+   ============================================================ */
+
+:root {
+  --bone: #FBF9F4;
+  --paper: #F6F2E8;
+  --paper-deep: #EDE6D6;
+  --card: #FFFDF9;
+  --ink: #2C2822;
+  --ink-soft: #4A4338;
+  --ink-muted: #8A8070;
+  --ink-ghost: #B5AC9C;
+  --seal: #C17552;
+  --gold: #B89460;
+  --mid: #A08860;
+  --dark: #706058;
+  --pine: #5C7868;
+  --border: rgba(140,125,105,0.12);
+  --border-strong: rgba(140,125,105,0.20);
+  --shadow-card: 0 1px 2px rgba(44,40,34,0.03), 0 2px 8px rgba(44,40,34,0.04);
+  --shadow-float: 0 4px 24px rgba(44,40,34,0.06), 0 1px 3px rgba(44,40,34,0.04);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Grain ── */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.70' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 25% 15%, rgba(210,175,140,0.16) 0%, transparent 50%),
+              radial-gradient(ellipse at 75% 85%, rgba(180,155,120,0.10) 0%, transparent 50%);
+}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar {
+  position: fixed; left: 0; top: 0; z-index: 10;
+  width: 280px; height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 44px 20px 28px;
+  background: linear-gradient(175deg, rgba(250,245,235,0.95) 0%, rgba(245,238,222,0.93) 100%);
+  border-right: 1px solid var(--border);
+  box-shadow: 2px 0 16px rgba(44,40,34,0.03);
+  overflow-y: auto; overflow-x: hidden;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+.s-watermark {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 140px; color: rgba(140,125,105,0.035);
+  pointer-events: none; line-height: 1; z-index: 0;
+}
+
+.s-cover { text-align: center; margin-bottom: 30px; position: relative; z-index: 1; }
+.s-eyebrow {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.72rem; letter-spacing: 0.45em; color: var(--ink-muted);
+}
+.s-name {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 1.85rem; font-weight: 700; color: var(--seal);
+  letter-spacing: 0.16em; margin-top: 4px;
+}
+.s-sub {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.65rem; color: var(--ink-muted); letter-spacing: 0.12em; margin-top: 6px;
+}
+.s-cover::after {
+  content: ""; display: block; width: 48px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--seal), var(--gold), transparent);
+  margin: 16px auto 0; opacity: 0.4;
+}
+
+/* Timeline */
+.s-timeline { flex: 1; position: relative; padding: 10px 0 10px 44px; }
+.s-timeline::before {
+  content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 1.5px;
+  background: linear-gradient(180deg, var(--seal) 8%, var(--gold) 28%, var(--mid) 48%, var(--dark) 68%, var(--pine) 92%);
+  opacity: 0.5;
+}
+.s-stage {
+  position: relative; margin-bottom: 18px; cursor: pointer;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.s-stage:hover { transform: translateX(6px); }
+.s-stage.active { transform: translateX(8px); }
+
+/* Footprint dot */
+.s-foot {
+  position: absolute; left: -30px; top: 6px;
+  width: 16px; height: 20px;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.s-foot svg { width: 100%; height: 100%; display: block; }
+.s-stage:hover .s-foot, .s-stage.active .s-foot { transform: scale(1.35); }
+
+.s-stage-num {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.58rem; color: var(--ink-muted); letter-spacing: 0.1em;
+}
+.s-stage-title {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 0.92rem; color: var(--ink); letter-spacing: 0.08em;
+}
+.s-stage-years {
+  font-size: 0.58rem; color: var(--ink-muted); letter-spacing: 0.04em; margin-top: 2px;
+}
+
+.s-footer { text-align: center; padding-top: 18px; border-top: 1px solid var(--border); position: relative; z-index:1; }
+.s-seal {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: 1.5px solid var(--seal); border-radius: 50%;
+  color: var(--seal); font-family: "STSong","SimSun",serif;
+  font-size: 0.65rem; letter-spacing: 0.08em; opacity: 0.45; margin-bottom: 8px;
+}
+.s-footer p { font-size: 0.6rem; color: var(--ink-muted); line-height: 1.9; letter-spacing: 0.1em; }
+
+/* ═══════════ MAIN ═══════════ */
+.main { margin-left: 280px; position: relative; z-index: 1; }
+
+/* ── HERO ── */
+.hero {
+  position: relative; min-height: 90vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-ambient {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(210,170,130,0.12) 0%, transparent 60%);
+}
+.hero-watermark {
+  position: absolute; top: 44%; left: 50%; transform: translate(-50%,-50%);
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 240px; color: var(--seal); opacity: 0.04;
+  pointer-events: none; line-height: 1;
+  animation: heroIn 2.8s var(--ease-out-expo);
+}
+.hero-content { position: relative; z-index: 1; text-align: center; }
+.hero-eyebrow-row {
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px;
+}
+.hero-eyebrow-line { width: 36px; height: 1px; background: var(--ink-ghost); opacity: 0.5; }
+.hero-eyebrow {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 1rem; color: var(--ink-soft); letter-spacing: 0.55em;
+}
+.hero-divider { width: 56px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 22px auto; }
+.hero-title {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: clamp(3rem, 5.5vw, 4.4rem); font-weight: 400;
+  color: var(--ink); letter-spacing: 0.12em; line-height: 1.25;
+}
+.hero-title .accent { color: var(--seal); font-weight: 700; }
+.hero-sub {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.84rem; color: var(--ink-muted); letter-spacing: 0.35em; margin-top: 8px;
+}
+.hero-years {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.7rem; color: var(--ink-ghost); letter-spacing: 0.2em; margin-top: 6px;
+}
+.hero-scroll {
+  position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--ink-ghost); font-size: 0.54rem; letter-spacing: 0.2em; opacity: 0.35;
+}
+.hero-scroll-arrow {
+  width: 18px; height: 18px; border-right: 1.5px solid var(--ink-ghost);
+  border-bottom: 1.5px solid var(--ink-ghost);
+  transform: rotate(45deg);
+  animation: scrollBounce 2.4s ease-in-out infinite;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(0.94); }
+  to { opacity: 0.04; transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes scrollBounce {
+  0%,100% { opacity:0.25; transform:rotate(45deg) translate(0,0); }
+  50% { opacity:0.7; transform:rotate(45deg) translate(5px,5px); }
+}
+
+/* ── Sections ── */
+.stage-section {
+  padding: 80px 48px 100px;
+  max-width: 1100px;
+}
+.stage-section + .stage-section { border-top: 1px solid var(--border); }
+
+/* ── Stage Header ── */
+.stage-header { margin-bottom: 36px; }
+.stage-label {
+  display: inline-block;
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.6rem; color: var(--dot-color); letter-spacing: 0.25em;
+  padding: 3px 14px; border: 1px solid rgba(140,125,105,0.15);
+  border-radius: 20px; margin-bottom: 12px;
+}
+.stage-title {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 2.6rem; font-weight: 400; letter-spacing: 0.06em;
+  color: var(--ink); line-height: 1.25;
+}
+.stage-title .dot-colored { color: var(--dot-color); }
+.stage-years {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.72rem; color: var(--ink-muted); letter-spacing: 0.12em; margin-top: 6px;
+}
+.stage-desc {
+  font-size: 0.82rem; color: var(--ink-soft); margin-top: 12px; line-height: 2;
+  max-width: 650px;
+}
+
+/* ═══════════ TWO-COLUMN: Timeline Left + Photos Right ═══════════ */
+.two-col {
+  display: grid; grid-template-columns: 420px 1fr; gap: 36px;
+  margin: 32px 0; align-items: start;
+}
+.timeline-col { min-width: 0; }
+.photos-col { min-width: 0; }
+
+/* ── Footprint Timeline ── */
+.fp-timeline { position: relative; padding-left: 36px; }
+.fp-timeline::before {
+  content: ""; position: absolute; left: 10px; top: 0; bottom: 0;
+  width: 1.5px; background: var(--dot-color); opacity: 0.2;
+}
+.fp-year-block { margin-bottom: 28px; }
+.fp-year-head {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 1rem; color: var(--dot-color); letter-spacing: 0.12em;
+  margin-bottom: 10px; position: relative;
+}
+.fp-year-foot {
+  position: absolute; left: -36px; top: 0;
+  width: 22px; height: 28px;
+  opacity: 0.6;
+}
+.fp-year-foot svg { width: 100%; height: 100%; }
+
+.fp-events { margin: 0; padding: 0; }
+.fp-event {
+  position: relative; padding: 6px 0 6px 18px;
+  font-size: 0.72rem; color: var(--ink-soft); line-height: 1.6;
+  border-left: 1px solid var(--border);
+}
+.fp-event::before {
+  content: ""; position: absolute; left: -4px; top: 10px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--dot-color); opacity: 0.35;
+}
+.fp-event-month {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.56rem; color: var(--dot-color); letter-spacing: 0.06em;
+  margin-right: 8px; white-space: nowrap;
+}
+
+/* ── Photo Masonry (right column) ── */
+.photo-wall { column-count: 2; column-gap: 6px; }
+.photo-item {
+  break-inside: avoid; margin-bottom: 6px; position: relative;
+  border-radius: 3px; overflow: hidden; cursor: pointer;
+}
+.photo-item img {
+  width: 100%; display: block;
+  filter: sepia(0.08) brightness(0.97);
+  transition: filter 0.4s, transform 0.5s var(--ease-out-expo);
+}
+.photo-item:hover img { filter: sepia(0.02) brightness(1.0); transform: scale(1.025); }
+.photo-cap {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 10px 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+  color: #fff; font-size: 0.52rem; letter-spacing: 0.03em;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+  pointer-events: none;
+}
+.photo-item:hover .photo-cap { opacity: 1; transform: translateY(0); }
+
+/* ── Event Axis (below two-col, full width) ── */
+.event-axis-section { margin: 32px 0; }
+.event-axis-label {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.6rem; color: var(--ink-muted); letter-spacing: 0.2em;
+  margin-bottom: 16px;
+}
+.event-axis {
+  display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ea-dot-wrap {
+  position: relative; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 8px 6px;
+}
+.ea-minis { display: flex; gap: 3px; justify-content: center; }
+.ea-md { width: 6px; height: 6px; border-radius: 50%; opacity: 0.85; }
+.ea-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 3px var(--dot-bg);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.ea-dot-wrap:hover .ea-dot { transform: scale(1.35); }
+.ea-year {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.58rem; color: var(--ink-muted); letter-spacing: 0.04em;
+}
+.ea-card {
+  display: none; position: absolute; bottom: calc(100% + 12px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--card); border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 14px 16px;
+  min-width: 195px; box-shadow: var(--shadow-float); z-index: 5;
+}
+.ea-dot-wrap:hover .ea-card { display: block; }
+.ea-card-year {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 0.62rem; color: var(--dot-color); letter-spacing: 0.1em; margin-bottom: 8px;
+}
+.ea-card-item {
+  font-size: 0.64rem; color: var(--ink); padding: 3px 0; line-height: 1.5;
+  display: flex; align-items: baseline; gap: 6px;
+}
+.ea-card-badge {
+  font-size: 0.46rem; padding: 2px 6px; border-radius: 2px;
+  color: #fff; flex-shrink: 0; letter-spacing: 0.04em;
+}
+
+/* ── Creative + Records ── */
+.creative-section { margin: 32px 0; }
+.section-heading {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 0.9rem; color: var(--dot-color); letter-spacing: 0.22em;
+  margin-bottom: 16px; padding-left: 16px; border-left: 3px solid var(--dot-color);
+}
+.creative-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.creative-card {
+  width: 140px; border-radius: 4px; overflow: hidden; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card);
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+}
+.creative-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
+.creative-card img { width: 100%; height: 108px; object-fit: cover; display: block; }
+.c-tag {
+  display: block; text-align: center; padding: 5px 8px;
+  font-family: "STKaiti","KaiTi","楷体",serif; font-size: 0.52rem; color: var(--ink-muted);
+}
+
+.records-panel {
+  margin: 28px 0; padding: 22px 24px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+}
+.rec-title {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 0.7rem; color: var(--dot-color); letter-spacing: 0.15em;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.rec-item { margin-bottom: 14px; }
+.rec-date {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.55rem; color: var(--ink-muted); letter-spacing: 0.06em;
+}
+.rec-text { font-size: 0.72rem; color: var(--ink-soft); line-height: 1.8; margin-top: 4px; }
+
+/* ── Mom Note ── */
+.mom-note {
+  margin: 36px 0; padding: 30px 28px;
+  background: linear-gradient(165deg, rgba(193,117,82,0.04) 0%, rgba(184,148,96,0.03) 100%);
+  border-left: 3px solid var(--seal); border-radius: 0 10px 10px 0;
+}
+.mom-note-label {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 0.7rem; color: var(--seal); letter-spacing: 0.18em; margin-bottom: 12px;
+}
+.mom-note p {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.82rem; color: var(--ink); line-height: 2.2; letter-spacing: 0.03em;
+}
+
+/* ── Handwritten Quotes ── */
+.quotes-wall { display: flex; flex-wrap: wrap; gap: 24px; margin: 24px 0; }
+.quote-note {
+  width: 270px; padding: 24px 20px 20px;
+  background: linear-gradient(178deg, #FDF9F2 0%, #F8F0DE 35%, #F3EAD4 100%);
+  border-radius: 3px 14px 4px 12px;
+  box-shadow: 2px 3px 12px rgba(140,125,105,0.08), 0 1px 2px rgba(0,0,0,0.03);
+  position: relative;
+  transform: rotate(-0.9deg);
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+.quote-note:nth-child(2) { transform: rotate(1.1deg); width: 250px; }
+.quote-note:nth-child(3) { transform: rotate(-0.4deg); }
+.quote-note:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 4px 8px 28px rgba(140,125,105,0.15), 0 2px 4px rgba(0,0,0,0.04);
+  z-index: 2;
+}
+.quote-note::before {
+  content: ""; position: absolute; top: -13px; left: 36%;
+  width: 56px; height: 20px;
+  background: rgba(210,200,175,0.42);
+  border-radius: 1px; transform: rotate(-2deg);
+}
+.quote-note::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.055;
+  background: repeating-linear-gradient(0deg, transparent, transparent 30px, var(--ink) 30px, var(--ink) 30.5px);
+}
+.quote-date {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.58rem; color: var(--seal); letter-spacing: 0.06em; margin-bottom: 10px;
+}
+.quote-text {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.8rem; color: var(--ink); line-height: 2.1; letter-spacing: 0.02em;
+}
+.quote-speaker { color: var(--seal); }
+.quote-mom { color: var(--pine); }
+
+/* ── Ending ── */
+.ending { text-align: center; padding: 100px 48px 80px; }
+.ending-watermark {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 180px; color: var(--seal); opacity: 0.04; line-height: 1;
+}
+.ending-text {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.8rem; color: var(--ink-muted); letter-spacing: 0.15em; margin-top: -32px;
+}
+.ending-parents {
+  font-family: "STSong","SimSun","宋体",serif;
+  font-size: 1.3rem; color: var(--ink); letter-spacing: 0.2em; margin-top: 28px;
+}
+.ending-love {
+  font-family: "STKaiti","KaiTi","楷体",serif;
+  font-size: 0.72rem; color: var(--ink-muted); letter-spacing: 0.22em; margin-top: 8px;
+}
+.ending-seals { margin-top: 22px; }
+.ending-seal {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 50px; height: 50px; border: 2px solid var(--seal); border-radius: 50%;
+  color: var(--seal); font-family: "STSong","SimSun",serif;
+  font-size: 0.75rem; letter-spacing: 0.1em; margin: 0 8px; opacity: 0.4;
+}
+
+/* ── Mockup badge ── */
+.mockup-badge {
+  position: fixed; top: 14px; right: 18px; z-index: 999;
+  background: var(--seal); color: #fff; padding: 4px 14px; border-radius: 20px;
+  font-size: 0.56rem; letter-spacing: 0.1em; opacity: 0.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .two-col { grid-template-columns: 1fr; }
+  .sidebar { width: 230px; padding: 32px 16px 22px; }
+  .main { margin-left: 230px; }
+  .stage-section { padding: 48px 28px 64px; }
+}
+@media (max-width: 640px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .stage-section { padding: 36px 20px 48px; }
+  .two-col { grid-template-columns: 1fr; }
+  .photo-wall { column-count: 1; }
+}
+
+/* ── Reveal ── */
+.reveal {
+  opacity: 0; transform: translateY(16px);
+  animation: revealIn 0.7s var(--ease-out-expo) forwards;
+}
+@keyframes revealIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="mockup-badge">视觉样张 v3 — 待确认</div>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="s-watermark">悠</div>
+
+  <div class="s-cover">
+    <div class="s-eyebrow">翁 梓 宸 · 弱 冠 之 年</div>
+    <div class="s-name">悠悠二十载</div>
+    <div class="s-sub">二〇〇七 — 二〇二六</div>
+  </div>
+
+  <nav class="s-timeline">
+    <div class="s-stage s-stage-0 active">
+      <div class="s-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--seal)" opacity="0.55"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--seal)" opacity="0.7" transform="rotate(-18,10,22)"/></svg></div>
+      <div class="s-stage-num">〇</div>
+      <div class="s-stage-title">垂髫·初见</div>
+      <div class="s-stage-years">婴幼 · 2007—2010</div>
+    </div>
+    <div class="s-stage s-stage-1">
+      <div class="s-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--gold)" opacity="0.55"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--gold)" opacity="0.7" transform="rotate(-18,10,22)"/></svg></div>
+      <div class="s-stage-num">一</div>
+      <div class="s-stage-title">孩提·学步</div>
+      <div class="s-stage-years">幼儿园 · 2010—2013</div>
+    </div>
+    <div class="s-stage s-stage-2">
+      <div class="s-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--mid)" opacity="0.55"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--mid)" opacity="0.7" transform="rotate(-18,10,22)"/></svg></div>
+      <div class="s-stage-num">二</div>
+      <div class="s-stage-title">幼学·知新</div>
+      <div class="s-stage-years">小学 · 2013—2019</div>
+    </div>
+    <div class="s-stage s-stage-3">
+      <div class="s-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--dark)" opacity="0.55"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--dark)" opacity="0.7" transform="rotate(-18,10,22)"/></svg></div>
+      <div class="s-stage-num">三</div>
+      <div class="s-stage-title">青衿·問道</div>
+      <div class="s-stage-years">中学 · 2019—2025</div>
+    </div>
+    <div class="s-stage s-stage-4">
+      <div class="s-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--pine)" opacity="0.55"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--pine)" opacity="0.7" transform="rotate(-18,10,22)"/></svg></div>
+      <div class="s-stage-num">四</div>
+      <div class="s-stage-title">弱冠·探微</div>
+      <div class="s-stage-years">大学 · 2025—</div>
+    </div>
+  </nav>
+
+  <div class="s-footer">
+    <div class="s-seal">印</div>
+    <p>爸爸 & 妈妈<br>永远爱你</p>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="main">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-ambient"></div>
+    <div class="hero-watermark">悠</div>
+    <div class="hero-content">
+      <div class="hero-eyebrow-row">
+        <span class="hero-eyebrow-line"></span>
+        <span class="hero-eyebrow">翁 梓 宸</span>
+        <span class="hero-eyebrow-line"></span>
+      </div>
+      <div class="hero-divider"></div>
+      <h1 class="hero-title">悠悠<span class="accent">二十</span>载</h1>
+      <div class="hero-sub">二〇〇七年六月二十日 — 二〇二六年六月二十日</div>
+      <div class="hero-years">廿 年</div>
+    </div>
+    <div class="hero-scroll">
+      <span>往下翻</span>
+      <div class="hero-scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ── ORIGIN ── -->
+  <section class="stage-section" style="--dot-color: var(--seal)">
+    <div class="stage-header reveal">
+      <span class="stage-label">从哪里开始</span>
+      <h2 class="stage-title">诞生 · <span class="dot-colored">二〇〇七</span></h2>
+      <div class="stage-years">镇江 · 六月二十日</div>
+    </div>
+    <p class="stage-desc reveal">
+      二〇〇七年六月二十日，你来到这个世界。镇江的夏天刚刚开始，梧桐叶子正绿。
+      从医院回家的那天，爸爸小心翼翼地抱着你，妈妈在旁边看着——你是我们见过的最小的奇迹。
+    </p>
+
+    <div class="photo-wall reveal" style="column-count:3">
+      <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23EDE6D6' width='400' height='300'/%3E%3Ctext x='200' y='155' text-anchor='middle' fill='%238A8070' font-size='14' font-family='serif'%3E出生那天%3C/text%3E%3C/svg%3E"><div class="photo-cap">出生那天 · 2007.06.20</div></div>
+      <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 450'%3E%3Crect fill='%23E8E0CC' width='400' height='450'/%3E%3Ctext x='200' y='230' text-anchor='middle' fill='%238A8070' font-size='14' font-family='serif'%3E第一次回家%3C/text%3E%3C/svg%3E"><div class="photo-cap">第一次回家</div></div>
+      <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Crect fill='%23E3D9C2' width='400' height='260'/%3E%3Ctext x='200' y='135' text-anchor='middle' fill='%238A8070' font-size='14' font-family='serif'%3E满月%3C/text%3E%3C/svg%3E"><div class="photo-cap">满月 · 2007.07</div></div>
+    </div>
+  </section>
+
+  <!-- ── PHASE 0: 垂髫·初见 ── -->
+  <section class="stage-section" style="--dot-color: var(--seal)">
+    <div class="stage-header reveal">
+      <span class="stage-label">第〇阶段</span>
+      <h2 class="stage-title">垂髫 · <span class="dot-colored">初见</span></h2>
+      <div class="stage-years">婴幼期 · 2007.06 — 2010.08</div>
+      <p class="stage-desc">来到这个世界的最初三年。第一次翻身、第一次叫妈妈、第一次迈出小脚丫——每一个"第一次"，妈妈都记在心里。</p>
+    </div>
+
+    <!-- ══ TWO-COLUMN: Timeline LEFT + Photos RIGHT ══ -->
+    <div class="two-col reveal">
+      <!-- LEFT: Footprint Timeline -->
+      <div class="timeline-col">
+        <div class="fp-timeline">
+
+          <div class="fp-year-block">
+            <div class="fp-year-head">
+              <span class="fp-year-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--seal)" opacity="0.4"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--seal)" opacity="0.5" transform="rotate(-18,10,22)"/></svg></span>
+              二〇〇七年
+            </div>
+            <div class="fp-events">
+              <div class="fp-event"><span class="fp-event-month">06.20</span>出生。镇江。6斤8两。</div>
+              <div class="fp-event"><span class="fp-event-month">07月</span>第一次回家。爸爸手抖。</div>
+              <div class="fp-event"><span class="fp-event-month">10月</span>百露。爱儿美第一组正式照片。</div>
+              <div class="fp-event"><span class="fp-event-month">12月</span>冬天。操场散步。</div>
+            </div>
+          </div>
+
+          <div class="fp-year-block">
+            <div class="fp-year-head">
+              <span class="fp-year-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--seal)" opacity="0.4"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--seal)" opacity="0.5" transform="rotate(-18,10,22)"/></svg></span>
+              二〇〇八年
+            </div>
+            <div class="fp-events">
+              <div class="fp-event"><span class="fp-event-month">01月</span>镇江暴雪。穿棉袄拍照。</div>
+              <div class="fp-event"><span class="fp-event-month">06月</span>周岁生日。抓周抓了笔。</div>
+              <div class="fp-event"><span class="fp-event-month">08月</span>迈出第一步。像只小企鹅。</div>
+              <div class="fp-event"><span class="fp-event-month">08月</span>认识晓晓。第一个好朋友。</div>
+            </div>
+          </div>
+
+          <div class="fp-year-block">
+            <div class="fp-year-head">
+              <span class="fp-year-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--seal)" opacity="0.4"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--seal)" opacity="0.5" transform="rotate(-18,10,22)"/></svg></span>
+              二〇〇九年
+            </div>
+            <div class="fp-events">
+              <div class="fp-event"><span class="fp-event-month">01月</span>初见兮兮。第一次见小朋友。</div>
+              <div class="fp-event"><span class="fp-event-month">04月</span>南郊踏青。两岁开始说句子。</div>
+              <div class="fp-event"><span class="fp-event-month">05月</span>公公生日。一家团聚。</div>
+            </div>
+          </div>
+
+          <div class="fp-year-block">
+            <div class="fp-year-head">
+              <span class="fp-year-foot"><svg viewBox="0 0 48 64"><ellipse cx="24" cy="42" rx="14" ry="17" fill="var(--seal)" opacity="0.4"/><ellipse cx="10" cy="22" rx="4.5" ry="6" fill="var(--seal)" opacity="0.5" transform="rotate(-18,10,22)"/></svg></span>
+              二〇一〇年
+            </div>
+            <div class="fp-events">
+              <div class="fp-event"><span class="fp-event-month">03月</span>幼儿园报名。人生新阶段。</div>
+              <div class="fp-event"><span class="fp-event-month">10月</span>单反相机到家。照片大爆发。</div>
+              <div class="fp-event"><span class="fp-event-month">10月</span>万圣节。第一次节日装扮。</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Photo Wall -->
+      <div class="photos-col">
+        <div class="photo-wall">
+          <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23E8DCC6' width='400' height='300'/%3E%3Ctext x='200' y='155' text-anchor='middle' fill='%238A8070' font-size='13' font-family='serif'%3E2007.06 · 新生儿%3C/text%3E%3C/svg%3E"><div class="photo-cap">新生儿 · 2007.06</div></div>
+          <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect fill='%23E4D5BC' width='400' height='500'/%3E%3Ctext x='200' y='255' text-anchor='middle' fill='%238A8070' font-size='13' font-family='serif'%3E满月 · 01M%3C/text%3E%3C/svg%3E"><div class="photo-cap">满月</div></div>
+          <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 340'%3E%3Crect fill='%23E0D0B4' width='400' height='340'/%3E%3Ctext x='200' y='175' text-anchor='middle' fill='%238A8070' font-size='13' font-family='serif'%3E姑婆婆来看悠悠%3C/text%3E%3C/svg%3E"><div class="photo-cap">姑婆婆来看悠悠</div></div>
+          <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280'%3E%3Crect fill='%23DCC9AC' width='400' height='280'/%3E%3Ctext x='200' y='145' text-anchor='middle' fill='%238A8070' font-size='13' font-family='serif'%3E百露 · 爱儿美%3C/text%3E%3C/svg%3E"><div class="photo-cap">百露 · 爱儿美</div></div>
+          <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 380'%3E%3Crect fill='%23D8C4A4' width='400' height='380'/%3E%3Ctext x='200' y='195' text-anchor='middle' fill='%238A8070' font-size='13' font-family='serif'%3E2008 · 暴雪%3C/text%3E%3C/svg%3E"><div class="photo-cap">2008 · 暴雪天</div></div>
+          <div class="photo-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 320'%3E%3Crect fill='%23D4BE9C' width='400' height='320'/%3E%3Ctext x='200' y='165' text-anchor='middle' fill='%238A8070' font-size='13' font-family='serif'%3E周岁 · 抓周%3C/text%3E%3C/svg%3E"><div class="photo-cap">周岁 · 抓周</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Axis (full width) -->
+    <div class="event-axis-section reveal">
+      <div class="event-axis-label">— 事件轴 —</div>
+      <div class="event-axis">
+        <div class="ea-dot-wrap">
+          <div class="ea-minis"><span class="ea-md" style="background:var(--seal)"></span></div>
+          <span class="ea-dot" style="background:var(--seal);--dot-bg:rgba(193,117,82,0.25)"></span>
+          <span class="ea-year">2007</span>
+          <div class="ea-card">
+            <div class="ea-card-year">二〇〇七</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--seal)">成长</span>6.20 出生 · 6斤8两</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--gold)">生活</span>7月 第一次回家</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--gold)">生活</span>10月 百露</div>
+          </div>
+        </div>
+        <div class="ea-dot-wrap">
+          <div class="ea-minis"><span class="ea-md" style="background:var(--gold)"></span><span class="ea-md" style="background:var(--seal)"></span></div>
+          <span class="ea-dot" style="background:var(--gold);--dot-bg:rgba(184,148,96,0.25)"></span>
+          <span class="ea-year">2008</span>
+          <div class="ea-card">
+            <div class="ea-card-year">二〇〇八</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--gold)">生活</span>1月 暴雪</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--seal)">成长</span>6月 周岁 · 抓周</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--seal)">成长</span>8月 迈出第一步</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--mid)">好友</span>认识晓晓</div>
+          </div>
+        </div>
+        <div class="ea-dot-wrap">
+          <div class="ea-minis"><span class="ea-md" style="background:var(--gold)"></span></div>
+          <span class="ea-dot" style="background:var(--mid);--dot-bg:rgba(160,136,96,0.25)"></span>
+          <span class="ea-year">2009</span>
+          <div class="ea-card">
+            <div class="ea-card-year">二〇〇九</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--gold)">生活</span>初见兮兮</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--seal)">成长</span>开始说句子</div>
+          </div>
+        </div>
+        <div class="ea-dot-wrap">
+          <div class="ea-minis"><span class="ea-md" style="background:var(--pine)"></span><span class="ea-md" style="background:var(--gold)"></span></div>
+          <span class="ea-dot" style="background:var(--dark);--dot-bg:rgba(112,96,88,0.25)"></span>
+          <span class="ea-year">2010</span>
+          <div class="ea-card">
+            <div class="ea-card-year">二〇一〇</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--pine)">学习</span>幼儿园报名</div>
+            <div class="ea-card-item"><span class="ea-card-badge" style="background:var(--gold)">生活</span>单反到家</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 创作时光 -->
+    <div class="creative-section reveal">
+      <div class="section-heading">创作时光</div>
+      <div class="creative-grid">
+        <div class="creative-card"><div style="width:100%;height:108px;background:#EADDC8;display:flex;align-items:center;justify-content:center;font-size:0.5rem;color:var(--ink-muted)">涂鸦</div><span class="c-tag">涂鸦</span></div>
+        <div class="creative-card"><div style="width:100%;height:108px;background:#E6D6BE;display:flex;align-items:center;justify-content:center;font-size:0.5rem;color:var(--ink-muted)">涂鸦</div><span class="c-tag">涂鸦</span></div>
+      </div>
+    </div>
+
+    <!-- 爸爸妈妈的记录 -->
+    <div class="records-panel reveal">
+      <div class="rec-title">爸爸妈妈的记录</div>
+      <div class="rec-item"><div class="rec-date">2007.06.20</div><div class="rec-text">今天你来了。6斤8两。爸爸第一次抱你的时候手都在抖。妈妈看着你的小脸，觉得整个世界都安静了。</div></div>
+      <div class="rec-item"><div class="rec-date">2008.08.15</div><div class="rec-text">你迈出第一步的时候，摇摇晃晃像只小企鹅。爸爸在后面护着，妈妈在前面张开手臂等着。你走三步就扑进妈妈怀里，咯咯地笑。</div></div>
+    </div>
+
+    <!-- 妈妈的话 -->
+    <div class="mom-note reveal">
+      <div class="mom-note-label">妈妈的话</div>
+      <p>悠悠，写这些的时候，你已经比我高了。但妈妈闭上眼睛，看到的还是那个摇摇晃晃朝我走来的小企鹅。三岁之前的你，不会说完整的话，但你的眼睛会——你看我的时候，我就知道你是我的孩子。这三年，是妈妈学会成为一个"妈妈"的三年。</p>
+    </div>
+  </section>
+
+  <!-- ── QUOTES ── -->
+  <section class="stage-section" style="--dot-color: var(--mid)">
+    <div class="section-heading reveal">悠悠的话</div>
+    <p style="font-size:0.72rem;color:var(--ink-muted);margin-bottom:20px" class="reveal">小时候你说过的话，妈妈都记下来了。写在纸上，怕弄丢了。</p>
+
+    <div class="quotes-wall">
+      <div class="quote-note reveal">
+        <div class="quote-date">2011.11.07 · 三岁半</div>
+        <div class="quote-text">
+          <span class="quote-speaker">悠：</span>妈妈你不要老！<br>
+          <span class="quote-mom">妈：</span>所有的妈妈都会老的~<br>
+          <span class="quote-speaker">悠：</span>你老了会死的，死了我就找不到你了。<br>
+          <span class="quote-mom">妈：</span>那怎么办呢？<br>
+          <span class="quote-speaker">悠：</span>那我只好去买一个。<br>
+          <span class="quote-mom">妈：</span>没得卖。<br>
+          <span class="quote-speaker">悠：</span>有，<strong>在妈厂买。</strong><br>
+          <span class="quote-speaker">悠：</span><strong>你应该在婆厂买。有的，在江科大。江科大有工厂。</strong>
+        </div>
+      </div>
+
+      <div class="quote-note reveal">
+        <div class="quote-date">2012.08 · 四岁</div>
+        <div class="quote-text">
+          <span class="quote-speaker">悠：</span>不要有晚上好不好？<br>
+          <span class="quote-mom">娘：</span>地球是圆的，太阳每次只能照一半啊。<br>
+          <span class="quote-speaker">悠：</span>那两个太阳不就行了吗？<br>
+          <span class="quote-speaker">悠：</span>不对吧，应该还有一个太阳婆婆吧？<br>
+          <span class="quote-speaker">悠：</span><strong>不会热死的，9个太阳开9个空调不就行了蛮~</strong>
+        </div>
+      </div>
+
+      <div class="quote-note reveal">
+        <div class="quote-date">2012.01 · 四岁</div>
+        <div class="quote-text">
+          <span class="quote-speaker">悠：</span>妈妈我会讲司马光砸缸的故事……<br>
+          他爬到缸里救的。缸旁边有个滑滑梯，<strong>两个人是一起滑下来的</strong>。<br>
+          <span class="quote-mom">妈：</span>司马光是把缸砸破了救出来的吧？<br>
+          <span class="quote-speaker">悠：</span><strong>妈妈，砸缸是不对的~~~</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ENDING ── -->
+  <section class="ending">
+    <div class="ending-watermark">廿</div>
+    <p class="ending-text reveal">二〇〇七 — 二〇二六 · 悠悠二十载</p>
+    <p class="ending-parents reveal">爸爸 &amp; 妈妈</p>
+    <p class="ending-love reveal">永远爱你</p>
+    <div class="ending-seals reveal">
+      <span class="ending-seal">印</span>
+      <span class="ending-seal" style="border-color:var(--gold);color:var(--gold)">廿</span>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

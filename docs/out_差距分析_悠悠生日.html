@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>差距分析 · 悠悠生日</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:4px}h1 span{color:var(--o)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--o);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--o);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px}
+
+table{width:100%;border-collapse:collapse;font-size:.72rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+th:first-child,td:first-child{width:18%;color:var(--text);font-weight:600}
+td.good{color:var(--g)}td.warn{color:var(--o)}td.bad{color:var(--r)}
+
+.gap{background:rgba(210,153,34,.05);border:1px solid rgba(210,153,34,.2);border-left:4px solid var(--o);border-radius:0 8px 8px 0;padding:14px 18px;margin:10px 0}
+.gap h4{font-size:.8rem;color:var(--o);margin-bottom:6px}
+.gap p{font-size:.72rem;color:var(--t2);line-height:1.6;margin-bottom:4px}
+.gap .action{font-size:.66rem;color:var(--text);margin-top:6px}
+
+.flow{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.flow .b{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.72rem;text-align:center;min-width:100px}
+.flow .b.accent{border-color:var(--a)}.flow .b.green{border-color:var(--g)}.flow .b.orange{border-color:var(--o)}
+.flow .arr{color:var(--a);font-size:1rem}
+
+.sec{margin:40px 0}
+.sec h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--o);margin-bottom:16px}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:320px}.col3{flex:1;min-width:200px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center}
+.card h4{font-size:.76rem;margin-bottom:6px}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5;text-indent:0}
+.card.good{border-left:3px solid var(--g)}.card.gap{border-left:3px solid var(--o)}.card.bad{border-left:3px solid var(--r)}
+
+.meter{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}
+.meter .done{background:var(--g)}.meter .wip{background:var(--o)}.meter .todo{background:rgba(255,255,255,.05)}
+.meter-label{display:flex;justify-content:space-between;font-size:.58rem;color:var(--t3);margin-bottom:2px}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.g{background:var(--g);color:#000}.pill.o{background:var(--o);color:#000}.pill.r{background:var(--r);color:#fff}
+.pill.a{background:var(--a);color:#fff}.pill.w{background:var(--t3);color:#fff}
+
+.note{background:rgba(210,153,34,.06);border-left:3px solid var(--o);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--o)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>悠悠生日</span> · 当前状态 → MVP 路径</h1>
+<p class="sub">ME_YooYoo — 时间脉络项目 · 上版不满意 · 待重做</p>
+
+<div class="sec">
+<h2>一、整体进度</h2>
+<div class="meter-label"><span>已完成</span><span>进行中</span><span>未开始</span></div>
+<div class="meter"><div class="done" style="width:8%"></div><div class="wip" style="width:2%"></div><div class="todo" style="width:90%"></div></div>
+<div class="row">
+<div class="col3"><div class="card good"><h4>已就位</h4><p>2 项 &nbsp; <span class="pill g">✓</span></p></div></div>
+<div class="col3"><div class="card gap"><h4>待决策</h4><p>5 项 &nbsp; <span class="pill o">需讨论</span></p></div></div>
+<div class="col3"><div class="card bad"><h4>未启动</h4><p>6 项 &nbsp; <span class="pill r">待排期</span></p></div></div>
+</div>
+</div>
+
+<div class="sec">
+<h2>二、逐项对比表</h2>
+<table>
+<tr><th>维度</th><th>目标（MVP）</th><th>当前状态</th><th>就绪度</th><th>整改建议</th></tr>
+<tr>
+  <td>时间脉络数据</td><td>docx → 结构化 JSON，支撑时间线渲染</td>
+  <td>docx 文件已就位（14.8KB），未解析</td><td class="warn">有原始素材</td>
+  <td>使用 python-docx 解析：标题层级→时间节点→描述段落→图片引用；预计 2h</td>
+</tr>
+<tr>
+  <td>项目初始化</td><td>CLAUDE.md + docs/ + memory/ 完整体系</td>
+  <td>Git 仓库已初始化，docs/ 目录已创建，无 CLAUDE.md 和 memory</td><td class="warn">骨架就位</td>
+  <td>创建 CLAUDE.md（项目概述+技术栈+规则）+ memory/MEMORY.md 索引；预计 1h</td>
+</tr>
+<tr>
+  <td>上版复盘</td><td>明确上版不满意之处，避免重复问题</td>
+  <td>未复盘——上版问题未文档化</td><td class="bad">未开始</td>
+  <td>创建上版复盘文档，记录不满意维度：风格/技术栈/内容范围/交互体验；预计 1h</td>
+</tr>
+<tr>
+  <td>范围定义</td><td>明确是简单时间线页面还是完整叙事网站</td>
+  <td>未决定——范围模糊</td><td class="bad">未开始</td>
+  <td>讨论确定 MVP 范围：Option A 单页时间线 vs Option B 多章叙事站；预计 1h</td>
+</tr>
+<tr>
+  <td>技术栈选型</td><td>确定框架/工具链，与总根技术栈一致</td>
+  <td>未决定——无技术选型</td><td class="bad">未开始</td>
+  <td>推荐方案：Vite + vanilla JS（轻量）或 Next.js（丰富交互），CSS 变量主题系统；预计 1h</td>
+</tr>
+<tr>
+  <td>风格方向</td><td>温馨/活泼/简约——确定视觉风格</td>
+  <td>未确定——无设计方向</td><td class="bad">未开始</td>
+  <td>收集参考网站 → 确定色调/字体/动效风格 → 设计风格样张；预计 2h</td>
+</tr>
+<tr>
+  <td>Git 仓库</td><td>git 仓库 + .gitignore + 初始 commit</td>
+  <td>仓库已初始化，内容为空</td><td class="good">✓ 就绪</td><td>—</td>
+</tr>
+<tr>
+  <td>代码产出</td><td>MVP 可访问 HTML 页面</td>
+  <td>零代码——无任何文件</td><td class="bad">未启动</td>
+  <td>P0 完成所有前置决策后进入编码；预计 8-12h</td>
+</tr>
+</table>
+
+<p style="margin-top:16px;font-size:.72rem;color:var(--o);padding:10px 14px;background:rgba(210,153,34,.05);border-radius:6px;"><strong>NOTE:</strong> 这是一个重做项目，大部分"差距"是决策缺口而非技术缺口。关键路径是先做上版复盘 + 需求讨论，明确方向后再编码。</p>
+
+</div>
+
+<div class="sec">
+<h2>三、待决策关键问题</h2>
+
+<div class="gap">
+<h4>待决策 1：上版为什么不满意？</h4>
+<p>这是重做的根本动机，但未文档化。可能的原因：风格太幼稚/技术栈太重/内容覆盖不够/交互太复杂/加载太慢/像个模板而非定制。不同的不满意方向会导向完全不同的重做方案。</p>
+<p>影响：决定所有后续决策的方向。</p>
+<div class="action">建议：立即做上版复盘。列出 3-5 个不满意点，每个标注"必须改/最好改/无所谓"优先级。预计工作量 ~1h。</div>
+</div>
+
+<div class="gap">
+<h4>待决策 2：规模——时间线页面还是叙事网站？</h4>
+<p>"时间脉络"可以是一个长滚动时间轴页面（类似 timeline.js），也可以是多章叙事网站（每章包含文字+图片+时间轴）。前者 1 天可完成，后者 3-5 天。docx 的内容量决定哪个方案合适。</p>
+<p>影响：技术栈选择、工期估计、内容准备方式。</p>
+<div class="action">建议：先解析 docx 了解内容量。若 <20 个时间节点 → 单页时间线；>20 节点或有长文本 → 多章叙事；预计决策时间 ~30min。</div>
+</div>
+
+<div class="gap">
+<h4>待决策 3：风格调性——温馨/活泼/简约？</h4>
+<p>生日主题的风格方向会极大影响设计和交互。温馨（暖色调+柔和圆角）、活泼（亮色+动效+手绘元素）、简约（干净排版+留白+摄影图片）。需要结合寿星的喜好和内容的正式度。</p>
+<p>影响：UI 设计、色彩系统、动效方案、图片素材准备。</p>
+<div class="action">建议：提供 3 种风格样张（A4 纸 moodboard），让决策者选择或混合。预计工作量 ~2h。</div>
+</div>
+
+</div>
+
+<div class="sec">
+<h2>四、整改计划</h2>
+<div class="flow">
+<div class="b orange">P0 决策<br><span style="font-size:.6rem">上版复盘 · 1h<br>范围 · 30min<br>风格 · 2h</span></div>
+<div class="arr">→</div>
+<div class="b accent">P1 基建<br><span style="font-size:.6rem">CLAUDE.md · 1h<br>数据解析 · 2h<br>技术选型 · 1h</span></div>
+<div class="arr">→</div>
+<div class="b">P2 实施<br><span style="font-size:.6rem">MVP 开发 · 8-12h<br>内容填充 · 3h</span></div>
+<div class="arr">→</div>
+<div class="b green">MVP 发布<br><span style="font-size:.6rem">2026-06 中旬</span></div>
+</div>
+</div>
+
+<div class="note"><strong>审计时间：</strong> 2026-06-03 &nbsp;|&nbsp; <strong>项目阶段：</strong> 初始化/待重做 &nbsp;|&nbsp; <strong>已有资产：</strong> Git 仓库 · 时间脉络 docx (14.8KB) · docs/ 目录 &nbsp;|&nbsp; <strong>下次复审：</strong> 上版复盘 + 需求讨论完成后</div>
+
+</div>
+</body>
+</html>

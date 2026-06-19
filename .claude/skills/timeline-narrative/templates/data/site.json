@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": "主角名称",
+    "subtitle": "一行副标题，描述这个纪念的意义",
+    "years": "2007 — 2026"
+  },
+  "origin": {
+    "date": "2007.06",
+    "title": "一切的开始",
+    "body": "起源故事文字...",
+    "momNote": "妈妈的话：..."
+  },
+  "phases": [
+    {
+      "id": "phase-0",
+      "number": "一",
+      "name": "萌芽·初生",
+      "years": "2007 — 2010",
+      "description": "这个阶段的描述",
+      "dotColor": "var(--seal)",
+      "momNote": ""
+    },
+    {
+      "id": "phase-1",
+      "number": "二",
+      "name": "探索·童年",
+      "years": "2011 — 2013",
+      "description": "",
+      "dotColor": "var(--gold)",
+      "momNote": ""
+    }
+  ],
+  "quotes": [
+    {"date": "2026.06", "text": "寄语内容..."}
+  ],
+  "ending": {
+    "title": "廿载光影",
+    "subtitle": "一路走来的感悟",
+    "parents": "爸爸 & 妈妈",
+    "love": "永远爱你"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "20260601_me_yooyoo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build-lite": "vite build --config vite.config.lite.js",
+    "deploy": "vite build && node scripts/deploy.js",
+    "preview": "vite preview",
+    "parse": "python scripts/parse-docx.py",
+    "manifest": "python scripts/generate-manifest.py",
+    "thumbnails": "node scripts/generate-thumbnails.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "sharp": "^0.35.1",
+    "vite": "^6.4.3",
+    "vite-plugin-singlefile": "^2.3.3"
+  }
+}

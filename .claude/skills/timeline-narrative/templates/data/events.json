@@ -1,0 +1,15 @@
+[
+  {
+    "id": "phase-0",
+    "events": [
+      {"year": "2007", "month": "06", "type": "成长", "title": "出生"},
+      {"year": "2008", "month": "01", "type": "成长", "title": "学会走路"}
+    ]
+  },
+  {
+    "id": "phase-1",
+    "events": [
+      {"year": "2011", "month": "03", "type": "学习", "title": "进入幼儿园"}
+    ]
+  }
+]
