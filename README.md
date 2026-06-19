@@ -34,7 +34,7 @@ AI 会按照模板引导你填写信息、组织照片、生成网站。
 ### 方式二：手动使用模板
 
 ```bash
-git clone https://github.com/bamhill/YooYoo20.git
+git clone https://github.com/bamhill/20260620_ME_YooYoo20.git
 cd YooYoo20
 npm install
 
@@ -98,6 +98,6 @@ npm run build && node scripts/deploy.js
 
 ---
 
-**仓库地址：** https://github.com/bamhill/YooYoo20
+**仓库地址：** https://github.com/bamhill/20260620_ME_YooYoo20
 
 **悠悠二十年，从皱巴巴到笃悠悠。永远爱你。**
