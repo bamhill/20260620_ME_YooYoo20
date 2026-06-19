@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目总结 · 悠悠二十载</title>
+<style>
+:root {
+  --ink: #1C1712; --paper: #F4EEE0; --seal: #CC3329; --gold: #A88050;
+  --muted: #857466; --rule: rgba(120,100,80,.16);
+  --ff-song: "STSong","SimSun","宋体",serif;
+  --ff-ping: "PingFang SC","Microsoft YaHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff-ping);line-height:1.9;max-width:760px;margin:0 auto;padding:60px 40px 100px}
+h1{font-family:var(--ff-song);font-size:2rem;text-align:center;letter-spacing:.1em;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:40px}
+h2{font-family:var(--ff-song);font-size:1.3rem;margin:48px 0 16px;border-left:4px solid var(--seal);padding-left:14px;letter-spacing:.06em}
+h3{font-size:1rem;margin:24px 0 10px;color:var(--seal)}
+p{margin-bottom:14px;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:.88rem}
+th,td{border:1px solid var(--rule);padding:10px 14px;text-align:left}
+th{background:rgba(21,19,15,.03);font-size:.8rem;letter-spacing:.06em}
+.tag{display:inline-block;background:var(--seal);color:#fff;font-size:.65rem;padding:2px 10px;border-radius:2px;letter-spacing:.06em}
+.footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--rule);text-align:center;font-size:.75rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<h1>悠悠二十载 · 项目总结</h1>
+<div class="sub">2026-06-01 ~ 2026-06-20 · 工程类 · 个人工程</div>
+
+<h2>1. 项目定位</h2>
+<p>为儿子悠悠 20 岁生日制作一个纪念网站——「悠悠二十载」。5 阶段成长时间轴、事件轴、瀑布流照片墙、创作作品展示，单文件部署，双击即开。同时提取出可复用的 timeline-narrative Skill，供同类项目使用。</p>
+
+<h2>2. 核心产出</h2>
+
+<table>
+  <tr><th>产出</th><th>说明</th><th>状态</th></tr>
+  <tr><td>悠悠二十载网站</td><td>dist/index.html — 单文件，384KB，双击即开</td><td>✅ 完成</td></tr>
+  <tr><td>压缩版礼包</td><td>131MB ZIP，800px 缩略图，U 盘/微信可发</td><td>✅ 完成</td></tr>
+  <tr><td>timeline-narrative Skill</td><td>.claude/skills/ — 四要素完整，模板齐全</td><td>✅ 完成</td></tr>
+  <tr><td>创作分享文档</td><td>docs/Skill创作分享 — HTML + MD，含截图</td><td>✅ 完成</td></tr>
+  <tr><td>GitHub 仓库</td><td>bamhill/20260620_ME_YooYoo20 — 公开</td><td>✅ 完成</td></tr>
+  <tr><td>信管30年案例</td><td>同模板生成的专业周年纪念站</td><td>✅ 参考案例</td></tr>
+</table>
+
+<h2>3. 技术架构</h2>
+<table>
+  <tr><th>层次</th><th>技术</th><th>说明</th></tr>
+  <tr><td>渲染</td><td>Vanilla JS (11 模块)</td><td>零框架，ES modules</td></tr>
+  <tr><td>样式</td><td>CSS 自定义属性</td><td>宣纸质感、印章、毛笔字</td></tr>
+  <tr><td>构建</td><td>Vite + viteSingleFile</td><td>JS/CSS 全内联到单 HTML</td></tr>
+  <tr><td>数据处理</td><td>Python (rebuild-data.py)</td><td>照片扫描 → JSON 索引，源头去重</td></tr>
+  <tr><td>部署</td><td>file:// 单文件</td><td>deploy.js 处理兼容性</td></tr>
+  <tr><td>照片墙</td><td>CSS column-count 4</td><td>原生瀑布流，不依赖 JS 计算</td></tr>
+</table>
+
+<h2>4. 关键决策</h2>
+
+<h3>4.1 为什么不用框架</h3>
+<p>目标场景是单文件部署、双击即开。React/Vue 打包后体积大、需要额外运行时、file:// 下 ES module 会报错。Vanilla JS 零依赖，11 个模块各司其职，最终 40KB gzipped。</p>
+
+<h3>4.2 file:// 兼容三件套</h3>
+<p>Chrome file:// 下的坑：① ES modules 被禁止 → 移除 type="module"；② fetch() 跨域被禁 → JSON 数据内联到 HTML；③ 脚本在 head 中 DOM 未就绪 → 移到 body 末尾。</p>
+
+<h3>4.3 照片数据源头去重</h3>
+<p>initial JSON（前 100 张）和 year JSON 在 rebuild-data.py 中确保不重叠，运行时不需要去重逻辑。比运行时 dedup 干净且快。</p>
+
+<h3>4.4 默认 30 张 + 按需展开</h3>
+<p>每阶段默认显示 30 张照片，点击年份按需加载更多。年份视图和默认视图独立计数器，切换不互扰。</p>
+
+<h2>5. 踩坑记录</h2>
+<table>
+  <tr><th>问题</th><th>根因</th><th>修复</th></tr>
+  <tr><td>照片完全不显示</td><td>JSON 索引不在 dist 中 + DP 作用域 bug + file:// 三连击</td><td>copy 到 public/data/photos/ + DP 提至模块级 + deploy.js 处理</td></tr>
+  <tr><td>年份切换后照片重复</td><td>initial 和 year JSON 重叠</td><td>rebuild-data.py 源头去重</td></tr>
+  <tr><td>年份视图和默认视图计数互串</td><td>共享 loadedCount</td><td>拆分为 yearCount / loadedCount</td></tr>
+  <tr><td>瀑布流变成整齐网格</td><td>JS masonry 和 CSS columns 冲突</td><td>砍掉 JS masonry，纯 CSS column-count</td></tr>
+</table>
+
+<h2>6. 数据规模</h2>
+<table>
+  <tr><th>指标</th><th>数值</th></tr>
+  <tr><td>照片总量</td><td>12,000+ 张（20 年积累）</td></tr>
+  <tr><td>展示照片</td><td>1,536 张（精选后进入 JSON 索引）</td></tr>
+  <tr><td>阶段数</td><td>5 阶段（2007-2010 / 2011-2013 / 2014-2019 / 2020-2025 / 2026+）</td></tr>
+  <tr><td>事件数</td><td>100+ 条里程碑</td></tr>
+  <tr><td>作品</td><td>38 件（涂鸦 + 书法）</td></tr>
+  <tr><td>构建产物大小</td><td>HTML 40KB + gzip 12KB（不含照片）</td></tr>
+</table>
+
+<div class="footer">
+  <p>悠悠二十年，从皱巴巴到笃悠悠。永远爱你。</p>
+  <p style="margin-top:8px">2026-06-20 · 爸爸</p>
+</div>
+
+</body>
+</html>
